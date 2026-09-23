@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#202124">
+<title>AI Portal</title>
+
+<style>
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    background: #202124;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Noto Sans JP", sans-serif;
+    color: #e8eaed;
+    min-height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 18px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .container {
+    width: min(900px, 100%);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    gap: 30px 18px;
+    justify-items: center;
+    align-items: start;
+  }
+
+  .shortcut {
+    width: 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #e8eaed;
+    border-radius: 22px;
+    outline: none;
+  }
+
+  .icon-wrapper {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    background: #303134;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.30);
+    transition: transform .16s ease, background-color .16s ease;
+  }
+
+  .icon-wrapper img {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: contain;
+  }
+
+  .label {
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .shortcut:hover .icon-wrapper {
+      transform: translateY(-3px) scale(1.06);
+      background: #3a3b3c;
+    }
+  }
+
+  .shortcut:active .icon-wrapper {
+    transform: scale(.95);
+  }
+
+  .shortcut:focus-visible .icon-wrapper {
+    outline: 3px solid #8ab4f8;
+    outline-offset: 3px;
+  }
+
+  /* スマホでは3列を基本にする */
+  @media (max-width: 600px) {
+    body {
+      align-items: flex-start;
+      padding-top: max(34px, env(safe-area-inset-top));
+      padding-bottom: max(34px, env(safe-area-inset-bottom));
+    }
+
+    .container {
+      max-width: 390px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px 8px;
+    }
+
+    .shortcut {
+      width: 88px;
+    }
+
+    .icon-wrapper {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+    }
+
+    .icon-wrapper img {
+      width: 44px;
+      height: 44px;
+    }
+
+    .label {
+      font-size: 13px;
+    }
+  }
+
+  /* かなり狭い画面だけ2列 */
+  @media (max-width: 300px) {
+    .container {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <a href="https://chatgpt.com" class="shortcut" target="_blank" rel="noopener noreferrer">
+    <div class="icon-wrapper">
+      <img src="https://www.google.com/s2/favicons?domain=chatgpt.com&sz=128" alt="">
+    </div>
+    <span class="label">ChatGPT</span>
+  </a>
+
+  <a href="https://gemini.google.com" class="shortcut" target="_blank" rel="noopener noreferrer">
+    <div class="icon-wrapper">
+      <img src="https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128" alt="">
+    </div>
+    <span class="label">Gemini</span>
+  </a>
+
+  <a href="https://claude.ai" class="shortcut" target="_blank" rel="noopener noreferrer">
+    <div class="icon-wrapper">
+      <img src="https://www.google.com/s2/favicons?domain=claude.ai&sz=128" alt="">
+    </div>
+    <span class="label">Claude</span>
+  </a>
+
+  <a href="https://kimi.moonshot.cn/" class="shortcut" target="_blank" rel="noopener noreferrer">
+    <div class="icon-wrapper">
+      <img src="https://www.google.com/s2/favicons?domain=kimi.moonshot.cn&sz=128" alt="">
+    </div>
+    <span class="label">Kimi</span>
+  </a>
+
+  <a href="https://chat.deepseek.com/" class="shortcut" target="_blank" rel="noopener noreferrer">
+    <div class="icon-wrapper">
+      <img src="https://www.google.com/s2/favicons?domain=chat.deepseek.com&sz=128" alt="">
+    </div>
+    <span class="label">DeepSeek</span>
+  </a>
+
+  <a href="https://chat.qwenlm.ai/" class="shortcut" target="_blank" rel="noopener noreferrer">
+    <div class="icon-wrapper">
+      <img src="https://www.google.com/s2/favicons?domain=chat.qwenlm.ai&sz=128" alt="">
+    </div>
+    <span class="label">Qwen</span>
+  </a>
+
+  <a href="https://grok.com/" class="shortcut" target="_blank" rel="noopener noreferrer">
+    <div class="icon-wrapper">
+      <img src="https://www.google.com/s2/favicons?domain=grok.com&sz=128" alt="">
+    </div>
+    <span class="label">Grok</span>
+  </a>
+
+</div>
+</body>
+</html>
